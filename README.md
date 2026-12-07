@@ -9,7 +9,8 @@ An interactive report on the export strength of 30 European economies (EU-27, UK
 ![Status](https://img.shields.io/badge/status-completed-brightgreen)
 
 > **Live interactive dashboard:** [Open the dashboard](https://kakazai-ifta.github.io/European_Exports_Analysis/)
-> **Course:** [Course name, University] · **Authors:** [Team names]
+> 
+> **Course:** [Story Telling & Data Analysis, Aix Marseille University] · **Authors:** [Ifta Kakazai, Simrat Khalsa, Dario Marcolin]
 
 ---
 
