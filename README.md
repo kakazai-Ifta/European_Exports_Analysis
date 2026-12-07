@@ -2,18 +2,16 @@
 
 ### Where does the world depend on Europe, and how fragile is that dependence?
 
-An interactive Power BI report on the export strength of 30 European economies (EU-27, UK, Switzerland, Norway) across **11 strategic industries**, from aircraft to wine, covering **2020–2024**.
+An interactive report on the export strength of 30 European economies (EU-27, UK, Switzerland, Norway) across **11 strategic industries**, from aircraft to wine, covering **2020–2024**.
 
-!\[Power BI](https://img.shields.io/badge/Power%20BI-Desktop-F2C811?logo=powerbi\&logoColor=black)
-!\[Data](https://img.shields.io/badge/data-UN%20Comtrade-blue)
-!\[Status](https://img.shields.io/badge/status-completed-brightgreen)
+![Power BI](https://img.shields.io/badge/Power%20BI-Desktop-F2C811?logo=powerbi&logoColor=black)
+![Data](https://img.shields.io/badge/data-UN%20Comtrade-blue)
+![Status](https://img.shields.io/badge/status-completed-brightgreen)
 
-> \\\*\\\*Live report:\\\*\\\* \\\[add link to the Power BI Service report here, if shareable]
-> \\\*\\\*Course:\\\*\\\* \\\[Course name, University] · \\\*\\\*Authors:\\\*\\\* \\\[Team names]
+> **Live interactive dashboard:** [Open the dashboard](https://kakazai-ifta.github.io/European_Exports_Analysis/)
+> **Course:** [Course name, University] · **Authors:** [Team names]
 
-!\[Report overview](docs/screenshots/overview.png)
-
-\---
+---
 
 ## The question
 
