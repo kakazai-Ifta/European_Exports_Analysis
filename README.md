@@ -14,6 +14,30 @@ An interactive report on the export strength of 30 European economies (EU-27, UK
 
 ---
 
+## Preview
+
+[![Overview](screenshots/Overview_Q1.png)](https://kakazai-ifta.github.io/European_Exports_Analysis/)
+
+*Click the image to open the interactive dashboard.*
+
+## Report pages
+
+### Q1. Where does Europe have a real edge, and is it growing?
+![Q1 page 1: Is Europe's edge growing?](screenshots/Q1_Page1.png)
+![Q1 page 2: How big, against whom?](screenshots/Q1_Page2.png)
+
+### Q2. Who buys Europe's strengths, and who depends on whom?
+![Q2 dashboard 1: Who buys?](screenshots/Q2_Dashboard1.png)
+![Q2 page 2: Who depends on Europe?](screenshots/Q2_Page2.png)
+![Q2 page 3: How concentrated is demand?](screenshots/Q2_Page3.png)
+
+### Q3. How exposed is Europe to demand shocks?
+![Q3 page 1: Shock exposure](screenshots/Q3_Page1.png)
+![Q3 page 2: Structural vulnerability](screenshots/Q3_Page2.png)
+![Q3 page 3: Trade diversification](screenshots/Q3_Page3.png)
+
+---
+
 ## The question
 
 Europe exports high-value goods to the world. This project asks four connected questions:
