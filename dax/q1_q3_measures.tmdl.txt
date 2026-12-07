@@ -1,0 +1,523 @@
+createOrReplace
+
+	ref table Buyer_Geographic_Distribution
+
+		measure 'Industry Color' = ```
+				VAR _rca = CALCULATE ( [RCA], ALLSELECTED ( Dim_Date[period] ) )
+				VAR _mom = CALCULATE ( [Edge Momentum], ALLSELECTED ( Dim_Date[period] ) )
+				RETURN
+				    SWITCH (
+				        TRUE (),
+				        ISBLANK ( _rca ), BLANK (),
+				        _rca >= 2.5 && _mom >= 0, "#3F6FB5",   -- strong & rising
+				        _rca <  2.5 && _mom >= 0, "#D9A441",   -- emerging
+				        _rca <  2.5 && _mom <  0, "#B85C5C",   -- declining
+				        "#8C7BB0"                               -- strong but slowing
+				    )
+				```
+
+		measure 'Relative Shock Loss %' = ```
+				DIVIDE( [Q3_Gross_Shock_Loss], [Q3 Total External Exports])
+				```
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: Q3
+
+		measure 'Dependence Change pp' = ```
+				VAR Dependence2020 =
+				    CALCULATE(
+				        [Q3 Buyer Dependence %],
+				        REMOVEFILTERS(Dim_Date),
+				        Dim_Date[period] = 2020
+				    )
+				VAR Dependence2024 =
+				    CALCULATE(
+				        [Q3 Buyer Dependence %],
+				        REMOVEFILTERS(Dim_Date),
+				        Dim_Date[period] = 2024
+				    )
+				RETURN
+				    IF(
+				        NOT ISBLANK(Dependence2020) &&
+				        NOT ISBLANK(Dependence2024),
+				        (Dependence2024 - Dependence2020) * 100
+				    )
+				```
+			formatString: 0.00
+			displayFolder: Q3
+
+		measure 'Q3 Selected Shocked Buyer' = ```
+				SELECTEDVALUE(
+				    Q3_ShockedBuyer[BuyerCode]
+				)
+				```
+			formatString: 0
+			displayFolder: Q3
+
+		measure 'Q3 Shocked Buyer Exports' = ```
+				VAR ShockedBuyer =
+				    [Q3 Selected Shocked Buyer]
+				RETURN
+				    IF(
+				        NOT ISBLANK(ShockedBuyer),
+				        CALCULATE(
+				            [Q3 Buyer Exports],
+				            REMOVEFILTERS(Dim_Importer),
+				            TREATAS(
+				                {ShockedBuyer},
+				                Dim_Importer[partnerCode]
+				            )
+				        )
+				    )
+				```
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: Q3
+
+		measure 'Q3 Alternative Market Exports' = ```
+				VAR ShockedBuyer =
+				    [Q3 Selected Shocked Buyer]
+				RETURN
+				    IF(
+				        NOT ISBLANK(ShockedBuyer),
+				        CALCULATE(
+				            [Q3 Buyer Exports],
+				            KEEPFILTERS(
+				                Dim_Importer[partnerCode] <> ShockedBuyer
+				            )
+				        )
+				    )
+				```
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: Q3
+
+		measure 'Q3 Alternative Market Count' = ```
+				IF(
+				    NOT ISBLANK([Q3 Selected Shocked Buyer]),
+				    COUNTROWS(
+				        FILTER(
+				            VALUES(Dim_Importer[partnerCode]),
+				            [Q3 Alternative Market Exports] > 0
+				        )
+				    )
+				)
+				```
+			formatString: 0
+			displayFolder: Q3
+
+		measure 'Q3 Alternative Market CAGR' = ```
+				VAR Exports2020 =
+				    CALCULATE(
+				        [Q3 Alternative Market Exports],
+				        REMOVEFILTERS(Dim_Date),
+				        Dim_Date[period] = 2020
+				    )
+				VAR Exports2024 =
+				    CALCULATE(
+				        [Q3 Alternative Market Exports],
+				        REMOVEFILTERS(Dim_Date),
+				        Dim_Date[period] = 2024
+				    )
+				RETURN
+				    IF(
+				        Exports2020 > 0 &&
+				        Exports2024 > 0,
+				        POWER(
+				            DIVIDE(Exports2024, Exports2020),
+				            1.0 / 4
+				        ) - 1
+				    )
+				```
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: Q3
+
+		measure 'Q3 Fastest Growing Market' = ```
+				VAR EligibleMarkets =
+				    FILTER(
+				        VALUES(Dim_Importer[partnerDesc]),
+				        [Q3 Alternative Market Exports] > 0 &&
+				        NOT ISBLANK([Q3 Alternative Market CAGR])
+				    )
+				VAR TopMarket =
+				    TOPN(
+				        1,
+				        EligibleMarkets,
+				        [Q3 Alternative Market CAGR], DESC,
+				        Dim_Importer[partnerDesc], ASC
+				    )
+				RETURN
+				    CONCATENATEX(
+				        TopMarket,
+				        Dim_Importer[partnerDesc],
+				        ", "
+				    )
+				```
+			displayFolder: Q3
+
+		measure 'Q3 Largest Alternative Market' = ```
+				VAR ShockedBuyer =
+				    [Q3 Selected Shocked Buyer]
+				
+				VAR EligibleMarkets =
+				    FILTER(
+				        ALL(Dim_Importer),
+				        Dim_Importer[partnerCode] <> ShockedBuyer
+				            && Dim_Importer[partnerCode] <> 0
+				            && Dim_Importer[is_Europe] <> "Europe"
+				            && Dim_Importer[partnerDesc] <> "Special Categories"
+				            && Dim_Importer[partnerDesc] <> "Other Asia, nes"
+				    )
+				
+				VAR RankedMarkets =
+				    ADDCOLUMNS(
+				        EligibleMarkets,
+				        "@ExportValue",
+				        CALCULATE([Q3 Buyer Exports])
+				    )
+				
+				VAR LargestMarket =
+				    TOPN(
+				        1,
+				        FILTER(RankedMarkets, [@ExportValue] > 0),
+				        [@ExportValue], DESC,
+				        Dim_Importer[partnerCode], ASC
+				    )
+				
+				RETURN
+				    IF(
+				        NOT ISBLANK(ShockedBuyer),
+				        MAXX(
+				            LargestMarket,
+				            Dim_Importer[partnerDesc]
+				        )
+				    )
+				```
+			displayFolder: Q3
+
+		measure 'Q3 Alternative Market Share %' = ```
+				DIVIDE(
+				    [Q3 Alternative Market Exports],
+				    CALCULATE(
+				        [Q3 Alternative Market Exports],
+				        REMOVEFILTERS(Dim_Importer)
+				    )
+				)
+				```
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: Q3
+
+		measure 'Q3 Alternative Market HHI' = ```
+				VAR EligibleMarkets =
+				    FILTER(
+				        VALUES(Dim_Importer[partnerCode]),
+				        [Q3 Alternative Market Exports] > 0
+				    )
+				RETURN
+				    IF(
+				        COUNTROWS(EligibleMarkets) > 0,
+				        SUMX(
+				            EligibleMarkets,
+				            POWER(
+				                [Q3 Alternative Market Share %],
+				                2
+				            )
+				        ) * 10000
+				    )
+				```
+			formatString: 0
+			displayFolder: Q3
+
+		measure 'Q3 Top 5 Market Exports' = ```
+				VAR EligibleMarkets =
+				    FILTER(
+				        ALL(Dim_Importer),
+				        [Q3 Alternative Market Exports] > 0
+				    )
+				VAR TopMarkets =
+				    TOPN(
+				        5,
+				        EligibleMarkets,
+				        [Q3 Alternative Market Exports], DESC,
+				        Dim_Importer[partnerCode], ASC
+				    )
+				RETURN
+				    SUMX(
+				        TopMarkets,
+				        [Q3 Alternative Market Exports]
+				    )
+				```
+			displayFolder: Q3
+
+		measure 'Q3 Remaining Market Exports' = ```
+				CALCULATE(
+				    [Q3 Alternative Market Exports],
+				    REMOVEFILTERS(Dim_Importer)
+				)
+				-
+				[Q3 Top 5 Market Exports]
+				```
+			displayFolder: Q3
+
+		measure 'Q3 Market Group Exports' = ```
+				SWITCH(
+				    SELECTEDVALUE(Q3_MarketGroup[Market Group]),
+				    "Top 5 Markets", [Q3 Top 5 Market Exports],
+				    "Remaining Markets", [Q3 Remaining Market Exports]
+				)
+				```
+			displayFolder: Q3
+
+		measure 'Q3 Strategic Insight' = ```
+				VAR Buyer =
+				    SELECTEDVALUE(Q3_ShockedBuyer[BuyerName])
+				VAR LargestMarket =
+				    [Q3 Largest Alternative Market]
+				VAR Concentration =
+				    DIVIDE(
+				        [Q3 Top 5 Market Exports],
+				        [Q3 Alternative Market Exports]
+				    )
+				RETURN
+				    IF(
+				        ISBLANK(Buyer) || ISBLANK(Concentration),
+				        "Select a shocked buyer to explore diversification opportunities.",
+				        "Following a demand shock from " & Buyer &
+				        ", " & LargestMarket &
+				        " represents the largest existing alternative market. " &
+				        "The five largest alternative destinations account for " &
+				        FORMAT(Concentration, "0%") &
+				        " of alternative exports."
+				    )
+				```
+			displayFolder: Q3
+
+		measure 'Q3 Alternative Exports Billions' = ```
+				DIVIDE(
+				    [Q3 Alternative Market Exports],
+				    1000000000
+				)
+				```
+			displayFolder: Q3
+
+		measure 'Q3 Dependence Change PP' = ```
+				VAR StartDependence =
+				    CALCULATE(
+				        [Q3 Buyer Dependence %],
+				        REMOVEFILTERS(Dim_Date),
+				        Dim_Date[period] = 2020
+				    )
+				VAR EndDependence =
+				    CALCULATE(
+				        [Q3 Buyer Dependence %],
+				        REMOVEFILTERS(Dim_Date),
+				        Dim_Date[period] = 2024
+				    )
+				RETURN
+				    IF(
+				        NOT ISBLANK(StartDependence)
+				            && NOT ISBLANK(EndDependence),
+				        (EndDependence - StartDependence) * 100
+				    )
+				```
+			formatString: +0.0" pp";-0.0" pp";0.0" pp"
+			displayFolder: Q3
+
+		measure 'Q3 Top 5 Concentration %' = ```
+				DIVIDE(
+				    [Q3 Top 5 Market Exports],
+				    [Q3 Total Alternative Exports]
+				)
+				```
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: Q3
+
+		measure 'Q3 Total Alternative Exports' = ```
+				VAR ShockedBuyer =
+				    [Q3 Selected Shocked Buyer]
+				
+				RETURN
+				    IF(
+				        NOT ISBLANK(ShockedBuyer),
+				        CALCULATE(
+				            [Q3 Buyer Exports],
+				            FILTER(
+				                ALL(Dim_Importer),
+				                Dim_Importer[partnerCode] <> ShockedBuyer
+				                    && Dim_Importer[partnerCode] <> 0
+				                    && Dim_Importer[is_Europe] <> "Europe"
+				                    && Dim_Importer[partnerDesc] <> "Special Categories"
+				                    && Dim_Importer[partnerDesc] <> "Other Asia, nes"
+				            )
+				        )
+				    )
+				```
+
+	ref table FactsTable
+
+		measure 'Avg RCA' = ```
+				AVERAGEX (
+				    FILTER ( VALUES ( Dim_Product[Industry] ), NOT ISBLANK ( Dim_Product[Industry] ) ),
+				    [RCA]
+				)
+				```
+
+		measure 'Avg Edge Momentum' = ```
+				AVERAGEX (
+				    FILTER ( VALUES ( Dim_Product[Industry] ), NOT ISBLANK ( Dim_Product[Industry] ) ),
+				    [Edge Momentum]
+				)
+				```
+
+		measure 'Avg RCA Title' = ```
+				"Avg. RCA, "
+				    & COUNTROWS ( FILTER ( VALUES ( Dim_Product[Industry] ), NOT ISBLANK ( Dim_Product[Industry] ) ) )
+				    & " industries"
+				```
+
+		measure 'Avg Momentum Title' = ```
+				"Avg. Momentum, "
+				    & COUNTROWS ( FILTER ( VALUES ( Dim_Product[Industry] ), NOT ISBLANK ( Dim_Product[Industry] ) ) )
+				    & " industries"
+				```
+
+		measure 'Strong Edge Count' = ```
+				VAR sel =
+				    FILTER ( VALUES ( Dim_Product[Industry] ), NOT ISBLANK ( Dim_Product[Industry] ) )
+				VAR strong =
+				    COUNTROWS ( FILTER ( sel, [RCA] >= 2.5 && [Edge Momentum] >= 0 ) )
+				RETURN
+				    COALESCE ( strong, 0 ) & " of " & COUNTROWS ( sel )
+				```
+			displayFolder: Q1
+
+		measure 'Fastest Edge Industry' = ```
+				VAR sel =
+				    FILTER ( VALUES ( Dim_Product[Industry] ), NOT ISBLANK ( Dim_Product[Industry] ) )
+				RETURN
+				    MAXX ( TOPN ( 1, sel, [Edge Momentum], DESC ), Dim_Product[Industry] )
+				```
+			displayFolder: Q1
+
+		measure 'Europe Bar Color' = ```
+				IF ( SELECTEDVALUE ( World_Exports[Exporter Group] ) = "Europe", "#3F6FB5", "#BFBFBF" )
+				```
+			displayFolder: Q1
+
+		measure 'Show Competitors' = ```
+				IF ( HASONEVALUE ( Dim_Product[Industry] ), 1 )
+				```
+			formatString: 0
+			displayFolder: Q1
+
+		measure 'Exporter Share % (Click Year)' = ```
+				VAR y =
+				    IF ( HASONEVALUE ( Dim_Date[period] ), VALUES ( Dim_Date[period] ), 2024 )
+				RETURN
+				    CALCULATE ( [Exporter Share %], REMOVEFILTERS ( Dim_Date ), Dim_Date[period] = y )
+				```
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: Q1
+
+		measure 'Competitors Title v2' = ```
+				VAR y =
+				    IF ( HASONEVALUE ( Dim_Date[period] ), VALUES ( Dim_Date[period] ), 2024 )
+				RETURN
+				    IF (
+				        HASONEVALUE ( Dim_Product[Industry] ),
+				        "Who competes with Europe in " & VALUES ( Dim_Product[Industry] ) & ", " & y,
+				        "Click a bar on the left to see Europe's competitors"
+				    )
+				```
+			displayFolder: Q1
+
+		measure 'EU Extra Exports bn' = ```
+				DIVIDE ( [EU Extra Exports], 1e9 )
+				```
+			formatString: 0" bn"
+			displayFolder: Q1
+
+		measure 'Competitors Hint' = ```
+				IF (
+				    HASONEVALUE ( Dim_Product[Industry] ),
+				    " ",
+				    "Select a 2020 or 2024 bar to compare Europe with its main competitors"
+				)
+				```
+			displayFolder: Q1
+
+		measure 'Export Growth 2020-24' = ```
+				VAR v2020 =
+				    CALCULATE ( [EU Extra Exports], REMOVEFILTERS ( Dim_Date ), Dim_Date[period] = 2020 )
+				VAR v2024 =
+				    CALCULATE ( [EU Extra Exports], REMOVEFILTERS ( Dim_Date ), Dim_Date[period] = 2024 )
+				RETURN
+				    DIVIDE ( v2024 - v2020, v2020 )
+				```
+			formatString: +0%;-0%
+			displayFolder: Q1
+
+		measure 'Europe Share 2024' = ```
+				CALCULATE ( [Europe Share %], REMOVEFILTERS ( Dim_Date ), Dim_Date[period] = 2024 )
+				```
+			formatString: 0%;-0%;0%
+			displayFolder: Q1
+
+		measure 'Share Change 2020-24' = ```
+				VAR s2020 =
+				    CALCULATE ( [Europe Share %], REMOVEFILTERS ( Dim_Date ), Dim_Date[period] = 2020 )
+				VAR s2024 =
+				    CALCULATE ( [Europe Share %], REMOVEFILTERS ( Dim_Date ), Dim_Date[period] = 2024 )
+				RETURN
+				    ( s2024 - s2020 ) * 100
+				```
+			formatString: +0" pp";-0" pp"
+			displayFolder: Q1
+
+		measure 'Top Competitor (Click)' = ```
+				VAR t =
+				    ADDCOLUMNS (
+				        FILTER ( ALL ( World_Exports[Exporter Group] ), World_Exports[Exporter Group] <> "Europe" ),
+				        "@share", [Exporter Share % (Click Year)]
+				    )
+				VAR topName =
+				    MAXX ( TOPN ( 1, t, [@share], DESC ), World_Exports[Exporter Group] )
+				VAR shortName =
+				    SWITCH (
+				        topName,
+				        "China, Hong Kong SAR", "Hong Kong",
+				        "Rep. of Korea", "South Korea",
+				        "United Arab Emirates", "UAE",
+				        topName
+				    )
+				RETURN
+				    IF ( HASONEVALUE ( Dim_Product[Industry] ), shortName, " " )
+				```
+			displayFolder: Q1
+
+		measure 'Europe vs Top Competitor (Click)' = ```
+				VAR euShare =
+				    CALCULATE ( [Exporter Share % (Click Year)], World_Exports[Exporter Group] = "Europe" )
+				VAR rivalShare =
+				    MAXX (
+				        FILTER ( ALL ( World_Exports[Exporter Group] ), World_Exports[Exporter Group] <> "Europe" ),
+				        [Exporter Share % (Click Year)]
+				    )
+				RETURN
+				    IF (
+				        HASONEVALUE ( Dim_Product[Industry] ),
+				        SUBSTITUTE ( FORMAT ( DIVIDE ( euShare, rivalShare ), "0.0" ), ",", "." ) & "x",
+				        " "
+				    )
+				```
+			displayFolder: Q1
+
+	ref table Q3_ShockRate
+
+		measure 'Highest Exporter Dependence' = ```
+				MAXX(FILTER(VALUES(Dim_Exporter[reporterDesc]), [Q3 Total External Exports] > 0), [Q3 Buyer Dependence %])
+				```
+			formatString: 0.0%;-0.0%;0.0%
+			displayFolder: Q3
+
+		measure 'Most Dependent Exporter' = ```
+				VAR RankedExporter = TOPN(1, FILTER(VALUES(Dim_Exporter[reporterDesc]), [Q3 Total External Exports] > 0 && [Q3 Buyer Exports] > 0 ), [Q3 Buyer Dependence %], DESC, Dim_Exporter[reporterDesc], ASC) RETURN CONCATENATEX(RankedExporter, Dim_Exporter[reporterDesc], ", ")
+				```
+			displayFolder: Q3

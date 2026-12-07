@@ -1,0 +1,43 @@
+createOrReplace
+
+	ref table Buyer_Geographic_Distribution
+
+		measure 'Q3 Alternative Market Exports' = ```
+				VAR ShockedBuyer =
+				    [Q3 Selected Shocked Buyer]
+				RETURN
+				    IF(
+				        NOT ISBLANK(ShockedBuyer),
+				        CALCULATE(
+				            [Q3 Buyer Exports],
+				            KEEPFILTERS( Dim_Importer[partnerCode] <> ShockedBuyer ),
+				            KEEPFILTERS(
+				                NOT Dim_Importer[partnerDesc] IN {
+				                    "Special Categories",
+				                    "Other Asia, nes",
+				                    "Other Europe, nes",
+				                    "Other Africa, nes",
+				                    "Areas, nes"
+				                }
+				            )
+				        )
+				    )
+				```
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: Q3
+
+		measure 'Q3 Fastest Growing Market' = ```
+				VAR TotalAlt =
+				    CALCULATE( [Q3 Alternative Market Exports], REMOVEFILTERS( Dim_Importer ) )
+				VAR EligibleMarkets =
+				    FILTER(
+				        VALUES( Dim_Importer[partnerDesc] ),
+				        [Q3 Alternative Market Exports] >= 0.005 * TotalAlt
+				            && NOT ISBLANK( [Q3 Alternative Market CAGR] )
+				    )
+				VAR TopMarket =
+				    TOPN( 1, EligibleMarkets, [Q3 Alternative Market CAGR], DESC, Dim_Importer[partnerDesc], ASC )
+				RETURN
+				    CONCATENATEX( TopMarket, Dim_Importer[partnerDesc], ", " )
+				```
+			displayFolder: Q3
