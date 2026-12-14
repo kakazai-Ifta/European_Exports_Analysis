@@ -18,13 +18,13 @@ An interactive Power BI report on the export strength of 30 European economies (
 
 | | | |
 |---|---|---|
-| ![Q1 Overview](screenshots/Q1_Overview.png) | ![Q1 RQ1](screenshots/Q1-RQ1.png) | ![Q1 RQ2](screenshots/Q1-RQ2.png) |
+| ![Q1 Overview](docs/screenshots/Q1_Overview.png) | ![Q1 RQ1](docs/screenshots/Q1-RQ1.png) | ![Q1 RQ2](docs/screenshots/Q1-RQ2.png) |
 | **Q1 Overview** | **Q1.1** Is Europe's edge growing? | **Q1.2** Challenges |
-| ![Q2 Overview](screenshots/Q2_Overview.png) | ![Q2 RQ1](screenshots/Q2-RQ1.png) | ![Q2 RQ2](screenshots/Q2-RQ2.png) |
+| ![Q2 Overview](docs/screenshots/Q2_Overview.png) | ![Q2 RQ1](docs/screenshots/Q2-RQ1.png) | ![Q2 RQ2](docs/screenshots/Q2-RQ2.png) |
 | **Q2 Overview** | **Q2.1** Who buys | **Q2.2** Who depends |
-| ![Q2 RQ3](screenshots/Q2-RQ3.png) | ![Q3 Overview](screenshots/Q3-Overview.png) | ![Q3 RQ1](screenshots/Q3-RQ1.png) |
+| ![Q2 RQ3](docs/screenshots/Q2-RQ3.png) | ![Q3 Overview](docs/screenshots/Q3-Overview.png) | ![Q3 RQ1](docs/screenshots/Q3-RQ1.png) |
 | **Q2.3** How concentrated | **Q3 Overview** | **Q3.1** Shock loss |
-| ![Q3 RQ2](screenshots/Q3-RQ2.png) | ![Q3 RQ3](screenshots/Q3-RQ3.png) | |
+| ![Q3 RQ2](docs/screenshots/Q3-RQ2.png) | ![Q3 RQ3](docs/screenshots/Q3-RQ3.png) | |
 | **Q3.2** Structural vulnerability | **Q3.3** Trade diversification | |
 
 ---
