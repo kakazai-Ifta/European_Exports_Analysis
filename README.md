@@ -2,7 +2,10 @@
 
 ### Where does the world depend on Europe, and how fragile is that dependence?
 
-An interactive Power BI report on the export strength of 30 European economies (EU-27, UK, Switzerland, Norway) across **11 strategic industries**, from aircraft to wine, covering **2020–2024**.
+Europe's Edge is a data-driven assessment of Europe's position in global trade in high-value goods. Using UN Comtrade bilateral export data for 30 European economies (EU-27, UK, Switzerland, Norway) across **11 strategic industries**, from aircraft to wine, over **2020–2024**, it measures where Europe holds a competitive advantage, who buys and depends on its exports, and how exposed European exporters are if a major buyer cuts demand.
+
+The analysis moves in three steps: **competitive edge** (revealed comparative advantage and its momentum), **buyer dependence** (market shares and concentration, measured with the HHI) and a **stress test** (shock-loss scenarios, structural vulnerability and the scope for trade diversification). It is delivered as an interactive Power BI report with a companion web dashboard.
+
 
 ![Power BI](https://img.shields.io/badge/Power%20BI-Desktop-F2C811?logo=powerbi&logoColor=black)
 ![Data](https://img.shields.io/badge/data-UN%20Comtrade-blue)
