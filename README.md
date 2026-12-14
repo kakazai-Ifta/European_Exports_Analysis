@@ -9,8 +9,10 @@ An interactive Power BI report on the export strength of 30 European economies (
 ![Status](https://img.shields.io/badge/status-completed-brightgreen)
 
 > **Live interactive dashboard:** [Open the dashboard](https://kakazai-ifta.github.io/European_Exports_Analysis/)
-> **Power BI-style version (same pages and charts as the .pbix):** [Open the Power BI dashboard](https://kakazai-ifta.github.io/European_Exports_Analysis/index_powerbi.html)
-> **Course:** Story Telling & Data Analysis, Aix-Marseille University · **Authors:** Ifta Kakazai, Simrat Khalsa, Dario Marcolin
+>
+> **Course:** Story Telling & Data Analysis, Aix-Marseille University
+>
+> **Authors:** Ifta Kakazai, Simrat Khalsa, Dario Marcolin
 
 ---
 
