@@ -1,0 +1,301 @@
+Year,BuyerISO,SupplierISO,ProductCode,ImportValueUSD,NetWeightKg,Qty,QtyUnit,Industry,IsWorld,SupplierIsEurope30,IsAggregateSupplier,BuyerIsEurope30
+2020,BRA,LBN,8803,1113442.0,49.0,,,Aircraft and parts,False,False,False,False
+2020,COL,CHE,8803,10105.87,72.25,,,Aircraft and parts,False,True,False,False
+2020,ISR,SGP,8803,524000.0,1066.525,,,Aircraft and parts,False,False,False,False
+2020,MAR,CHE,8802,2547390.168,2018.4,,,Aircraft and parts,False,True,False,False
+2020,SGP,JPN,8803,104120313.787,172553.28,,,Aircraft and parts,False,False,False,False
+2021,AUS,NZL,8802,2879784.608,5951.302,,,Aircraft and parts,False,False,False,False
+2021,KAZ,W00,8802,66030168.77,163781.715,,,Aircraft and parts,True,False,False,False
+2021,SRB,THA,8803,567.0,4.0,,,Aircraft and parts,False,False,False,False
+2021,SGP,GRC,8803,31073.701,46.372,,,Aircraft and parts,False,True,False,False
+2021,ZAF,BEL,8803,294778.324,1236.04,,,Aircraft and parts,False,True,False,False
+2021,ARE,MDV,8803,603.349,22.0,,,Aircraft and parts,False,False,False,False
+2021,UKR,POL,8802,282992.54,2501.76,,,Aircraft and parts,False,True,False,False
+2024,DZA,ITA,8802,608279.0,1699.477,,,Aircraft and parts,False,True,False,False
+2024,ZAF,BRA,8802,2706154.791,0.0,,,Aircraft and parts,False,False,False,False
+2024,THA,KOR,8802,63621000.008,39148.0,,,Aircraft and parts,False,False,False,False
+2025,AUS,CZE,8802,690807.457,,,,Aircraft and parts,False,True,False,False
+2025,IND,MRT,8802,30578084.739,39130.995,,,Aircraft and parts,False,False,False,False
+2020,JPN,SGP,3303,631429.932,947.0,,,Perfume and cosmetics,False,False,False,False
+2021,CHL,IND,3303,860632.365,400384.91,,,Perfume and cosmetics,False,False,False,False
+2021,CHN,GBR,3304,1882004382.0,5621959.323,,,Perfume and cosmetics,False,True,False,False
+2021,JPN,USA,3304,218668168.639,3579601.0,,,Perfume and cosmetics,False,False,False,False
+2021,KWT,BRA,3304,173306.0,1990.89,,,Perfume and cosmetics,False,False,False,False
+2021,QAT,PHL,3303,15484.986,3261.3,,,Perfume and cosmetics,False,False,False,False
+2021,ZAF,MEX,3304,288792.133,27782.2,,,Perfume and cosmetics,False,False,False,False
+2021,THA,NGA,3303,81.5,2.0,,,Perfume and cosmetics,False,False,False,False
+2021,USA,THA,3303,478828.0,69823.0,,,Perfume and cosmetics,False,False,False,False
+2022,AUS,NCL,3304,5110.704,1680.0,,,Perfume and cosmetics,False,False,False,False
+2022,AUS,USA,3304,324619033.966,10218539.625,,,Perfume and cosmetics,False,False,False,False
+2022,CHN,ARM,3303,5651.0,9.186,,,Perfume and cosmetics,False,False,False,False
+2022,CHN,ARE,3304,641232.0,139951.195,,,Perfume and cosmetics,False,False,False,False
+2022,SRB,LTU,3303,3586.0,188.0,,,Perfume and cosmetics,False,True,False,False
+2022,SGP,ISR,3304,3436719.046,40047.7,,,Perfume and cosmetics,False,False,False,False
+2022,USA,ARG,3303,27479.0,344.0,,,Perfume and cosmetics,False,False,False,False
+2023,CAN,MDA,3304,7162.707,227.043,,,Perfume and cosmetics,False,False,False,False
+2023,KAZ,ISR,3304,8266062.67,282213.02,,,Perfume and cosmetics,False,False,False,False
+2023,KOR,ITA,3303,29982023.0,496871.2,,,Perfume and cosmetics,False,True,False,False
+2023,KWT,CAN,3303,21489.665,105.66,,,Perfume and cosmetics,False,False,False,False
+2023,SAU,CAF,3304,3344.0,105.998,,,Perfume and cosmetics,False,False,False,False
+2023,SGP,TZA,3303,0.745,0.33,,,Perfume and cosmetics,False,False,False,False
+2023,EGY,W00,3303,24218927.766,413963.562,,,Perfume and cosmetics,True,False,False,False
+2023,USA,ROU,3304,42680.0,444.0,,,Perfume and cosmetics,False,True,False,False
+2024,QAT,SWE,3303,80508.59,3390.52,,,Perfume and cosmetics,False,True,False,False
+2024,IND,EST,3304,34303.363,2804.0,,,Perfume and cosmetics,False,True,False,False
+2024,TUR,W00,3304,614191036.0,27501660.0,,,Perfume and cosmetics,True,False,False,False
+2025,CHL,MEX,3304,25189108.593,5426227.118,,,Perfume and cosmetics,False,False,False,False
+2025,KWT,FRA,3304,59933508.058,1010433.884,,,Perfume and cosmetics,False,True,False,False
+2025,SAU,KWT,3304,1240831.482,24449.291,,,Perfume and cosmetics,False,False,False,False
+2020,CHL,MEX,420231,196.3,2.0,,,Leather goods,False,False,False,False
+2020,CHL,PHL,420291,282.79,2.0,,,Leather goods,False,False,False,False
+2020,CHL,UKR,420231,147.02,2.216,,,Leather goods,False,False,False,False
+2020,KOR,TUR,420221,6762851.0,15782.808,,,Leather goods,False,False,False,False
+2020,MAR,CZE,420211,2.527,1.5,,,Leather goods,False,True,False,False
+2020,VNM,GBR,420211,4265.758,77.172,,,Leather goods,False,True,False,False
+2020,ARE,GTM,420291,11.243,0.43,,,Leather goods,False,False,False,False
+2020,ARE,SRB,420221,133.231,3.0,,,Leather goods,False,False,False,False
+2021,CHN,DNK,420231,11811.0,80.0,,,Leather goods,False,True,False,False
+2021,HKG,JPN,420221,20126972.878,0.0,,,Leather goods,False,False,False,False
+2021,JPN,S19,420221,56826.866,161.0,,,Leather goods,False,False,True,False
+2021,KWT,QAT,420211,11751.0,122.5,,,Leather goods,False,False,False,False
+2021,RUS,SWE,420231,9108.18,81.37,,,Leather goods,False,True,False,False
+2021,SAU,SWE,420221,2943.733,93.0,,,Leather goods,False,True,False,False
+2021,TUR,MAR,420211,120.0,8.0,,,Leather goods,False,False,False,False
+2021,USA,TUR,420231,3407324.0,0.0,,,Leather goods,False,False,False,False
+2022,CAN,CZE,420211,253.543,,,,Leather goods,False,True,False,False
+2022,CHL,TUR,420221,2576.21,,,,Leather goods,False,False,False,False
+2022,ISR,POL,420231,1000.0,,,,Leather goods,False,True,False,False
+2022,KOR,KHM,420211,20458.0,166.934,,,Leather goods,False,False,False,False
+2022,KOR,CHL,420231,15.0,0.3,,,Leather goods,False,False,False,False
+2022,MYS,KHM,420231,371004.236,5871.03,,,Leather goods,False,False,False,False
+2022,MAR,AUS,420231,129.618,1.0,,,Leather goods,False,False,False,False
+2022,SAU,CMR,420211,574.133,1.0,,,Leather goods,False,False,False,False
+2022,SAU,SRB,420221,4402.133,20.0,,,Leather goods,False,False,False,False
+2022,SRB,TUR,420291,2129.0,125.709,,,Leather goods,False,False,False,False
+2022,SGP,BEL,420221,242543.036,,,,Leather goods,False,True,False,False
+2022,THA,COL,420211,9559.246,199.0,,,Leather goods,False,False,False,False
+2023,AUS,MAR,420231,32610.113,,,,Leather goods,False,False,False,False
+2023,SAU,CHN,420291,1690072.224,,,,Leather goods,False,False,False,False
+2023,VNM,IND,420291,10415.142,,,,Leather goods,False,False,False,False
+2023,ZAF,LVA,420231,23.089,8.31,,,Leather goods,False,True,False,False
+2023,ZAF,TUR,420221,13231.966,,,,Leather goods,False,False,False,False
+2023,USA,AUT,420291,24994.0,239.587,,,Leather goods,False,True,False,False
+2024,CAN,NOR,420221,14961.404,,,,Leather goods,False,True,False,False
+2024,CHL,ESP,420221,806834.87,,,,Leather goods,False,True,False,False
+2024,CHN,BEL,420231,99495.0,58.622,,,Leather goods,False,True,False,False
+2024,CHN,PRT,420211,5938.0,12.0,,,Leather goods,False,True,False,False
+2024,CHN,CHE,420221,101793.0,411.0,,,Leather goods,False,True,False,False
+2024,CHN,THA,420221,259807.0,1451.0,,,Leather goods,False,False,False,False
+2024,KAZ,CAN,420291,81.3,0.16,,,Leather goods,False,False,False,False
+2024,KOR,FIN,420221,221.0,0.641,,,Leather goods,False,True,False,False
+2024,TUR,HUN,420221,44719.0,96.0,,,Leather goods,False,True,False,False
+2025,AUS,ESP,420231,1366567.051,,,,Leather goods,False,True,False,False
+2025,CAN,MAR,420291,108517.686,,,,Leather goods,False,False,False,False
+2025,KOR,MNG,420221,409.0,25.91,,,Leather goods,False,False,False,False
+2025,KOR,SWE,420221,61547.0,72.33,,,Leather goods,False,True,False,False
+2025,MYS,BRN,420211,7.318,,,,Leather goods,False,False,False,False
+2025,MYS,CAN,420231,3173.976,15.29,,,Leather goods,False,False,False,False
+2025,SAU,QAT,420221,29277.6,450.0,,,Leather goods,False,False,False,False
+2025,IND,JPN,420211,644.978,,,,Leather goods,False,False,False,False
+2025,ZAF,VNM,420211,13583.636,,,,Leather goods,False,False,False,False
+2025,TUR,KAZ,420221,611.0,4.0,,,Leather goods,False,False,False,False
+2025,USA,ARE,420291,6521.0,,,,Leather goods,False,False,False,False
+2020,CHN,NLD,7113,2558.0,5.598,,,Jewellery,False,True,False,False
+2020,ZAF,CAN,7113,1804.577,9.7,,,Jewellery,False,False,False,False
+2020,TUR,ROU,7113,6744.0,4.0,,,Jewellery,False,True,False,False
+2020,EGY,W00,7113,90875280.904,10742.844,,,Jewellery,True,False,False,False
+2021,HKG,AUS,7113,33730206.855,308.842,,,Jewellery,False,False,False,False
+2021,RUS,DEU,7113,9306435.78,84.255,,,Jewellery,False,True,False,False
+2021,ARE,LAO,7113,749.489,3.0,,,Jewellery,False,False,False,False
+2021,USA,AND,7113,3775.0,0.907,,,Jewellery,False,False,False,False
+2022,SAU,ITA,7113,99351152.716,5782.0,,,Jewellery,False,True,False,False
+2022,SAU,THA,7113,69388973.999,3929.0,,,Jewellery,False,False,False,False
+2022,SGP,ITA,7113,223222963.092,7769.04,,,Jewellery,False,True,False,False
+2023,CHL,THA,7113,27195736.706,105727.033,,,Jewellery,False,False,False,False
+2023,JPN,S19,7113,208371.405,26.873,,,Jewellery,False,False,True,False
+2023,TUR,EST,7113,512.0,3.0,,,Jewellery,False,True,False,False
+2024,AUS,USA,7113,111762034.622,,,,Jewellery,False,False,False,False
+2024,CHL,BEL,7113,22240.62,6.696,,,Jewellery,False,True,False,False
+2024,CHN,DNK,7113,261429.0,97.048,,,Jewellery,False,True,False,False
+2025,CAN,DEU,7113,4944388.688,351.913,,,Jewellery,False,True,False,False
+2025,CAN,MEX,7113,36714189.988,933.877,,,Jewellery,False,False,False,False
+2025,IND,OMN,7113,2657723.214,17.48,,,Jewellery,False,False,False,False
+2025,ZAF,LVA,7113,25.958,1.75,,,Jewellery,False,True,False,False
+2025,USA,CHE,7113,460707361.0,38466.84,,,Jewellery,False,True,False,False
+2020,CHL,DOM,3004,899066.69,23507.089,,,Medicines and vaccines,False,False,False,False
+2020,JPN,BEL,3002,288317793.117,64434.006,,,Medicines and vaccines,False,True,False,False
+2020,KOR,FRA,3004,302529547.0,5724828.634,,,Medicines and vaccines,False,True,False,False
+2020,KOR,KAZ,3004,66.0,0.625,,,Medicines and vaccines,False,False,False,False
+2020,ZAF,CHL,3004,418.242,30.0,,,Medicines and vaccines,False,False,False,False
+2020,USA,DEU,3004,7404327062.0,26870098.702,,,Medicines and vaccines,False,True,False,False
+2021,BRA,IDN,3002,2995035.0,24505.0,,,Medicines and vaccines,False,False,False,False
+2021,HKG,AUT,3004,5437987.844,151228.071,,,Medicines and vaccines,False,True,False,False
+2021,VNM,EGY,3002,817283.8,0.0,,,Medicines and vaccines,False,False,False,False
+2021,UKR,BLR,3002,676836.12,2556.82,,,Medicines and vaccines,False,False,False,False
+2021,USA,S19,3002,57189753.0,77261.0,,,Medicines and vaccines,False,False,True,False
+2022,CAN,COL,3004,4292954.922,64080.893,,,Medicines and vaccines,False,False,False,False
+2022,ISR,CHE,3002,290830000.0,,,,Medicines and vaccines,False,True,False,False
+2022,KOR,DEU,3004,1592689283.0,10683284.144,,,Medicines and vaccines,False,True,False,False
+2022,KWT,ARE,3002,18026.198,,,,Medicines and vaccines,False,False,False,False
+2022,MAR,IND,3002,12332336.423,76398.381,,,Medicines and vaccines,False,False,False,False
+2022,SAU,DNK,3002,2468818.338,1203.0,,,Medicines and vaccines,False,True,False,False
+2022,SGP,KHM,3002,110.977,0.18,,,Medicines and vaccines,False,False,False,False
+2023,CHL,NOR,3004,25216752.524,38826.694,,,Medicines and vaccines,False,True,False,False
+2023,KWT,ESP,3002,11086258.131,13758.552,,,Medicines and vaccines,False,True,False,False
+2023,MYS,BRN,3004,4157.326,540.87,,,Medicines and vaccines,False,False,False,False
+2023,MEX,URY,3004,431780.0,0.0,,,Medicines and vaccines,False,False,False,False
+2023,ZAF,FRA,3004,143840220.038,3906974.63,,,Medicines and vaccines,False,True,False,False
+2024,CAN,BGR,3002,9190.015,71.0,,,Medicines and vaccines,False,True,False,False
+2024,CHL,AUS,3004,1014041.537,5561.494,,,Medicines and vaccines,False,False,False,False
+2024,KAZ,HRV,3002,118092.61,40.54,,,Medicines and vaccines,False,True,False,False
+2024,SAU,GHA,3004,5140.8,300.0,,,Medicines and vaccines,False,False,False,False
+2024,IND,SGP,3002,1174747.679,556.466,,,Medicines and vaccines,False,False,False,False
+2024,ZAF,PHL,3002,344.815,274.4,,,Medicines and vaccines,False,False,False,False
+2025,AUS,LTU,3002,211812.085,,,,Medicines and vaccines,False,True,False,False
+2025,ISR,CZE,3004,1708000.0,9604.736,,,Medicines and vaccines,False,True,False,False
+2025,ISR,CHE,3004,539155000.0,2437166.84,,,Medicines and vaccines,False,True,False,False
+2025,KAZ,W00,3002,587683116.86,1379751.66,,,Medicines and vaccines,True,False,False,False
+2025,KWT,KOR,3002,1706665.051,1301.33,,,Medicines and vaccines,False,False,False,False
+2025,KWT,MEX,3004,66570.791,298.17,,,Medicines and vaccines,False,False,False,False
+2025,SRB,HRV,3004,13854370.0,125645.053,,,Medicines and vaccines,False,True,False,False
+2025,ZAF,RWA,3002,66.179,103.25,,,Medicines and vaccines,False,False,False,False
+2025,THA,ROU,3004,2004516.561,102095.056,,,Medicines and vaccines,False,True,False,False
+2020,COL,ESP,9102,19977.46,207.59,,,Watches,False,True,False,False
+2020,ISR,PAN,9102,145000.0,0.0,,,Watches,False,False,False,False
+2020,KOR,CHL,9102,1197.0,1.075,,,Watches,False,False,False,False
+2020,QAT,W00,9102,132686913.926,227372.61,,,Watches,True,False,False,False
+2021,CHN,POL,9102,357.0,9.031,,,Watches,False,True,False,False
+2021,KWT,CAN,9101,1543.0,3.2,,,Watches,False,False,False,False
+2021,SGP,CYP,9101,359225.144,,,,Watches,False,True,False,False
+2021,SGP,JPN,9102,20550766.036,22962.866,,,Watches,False,False,False,False
+2021,ZAF,NAM,9102,19707.581,44.941,,,Watches,False,False,False,False
+2021,ARE,BRA,9102,6432.128,18.67,,,Watches,False,False,False,False
+2021,ARE,VNM,9102,339755.231,775.95,,,Watches,False,False,False,False
+2022,BRA,USA,9101,2137.0,24.949,,,Watches,False,False,False,False
+2022,CAN,EGY,9102,123.698,,,,Watches,False,False,False,False
+2022,CAN,GBR,9102,229891.207,,,,Watches,False,True,False,False
+2022,CHL,SVN,9102,491.2,,,,Watches,False,True,False,False
+2022,MEX,USA,9101,16628.0,0.0,,,Watches,False,False,False,False
+2023,HKG,KAZ,9102,171158.907,,,,Watches,False,False,False,False
+2023,SGP,AUT,9102,110272.962,,,,Watches,False,True,False,False
+2023,SGP,VNM,9101,73015.192,,,,Watches,False,False,False,False
+2024,KAZ,BLR,9101,501.79,0.28,,,Watches,False,False,False,False
+2024,SAU,CAN,9101,5965.6,6.825,,,Watches,False,False,False,False
+2024,THA,IRQ,9102,60.484,1.0,,,Watches,False,False,False,False
+2024,USA,MYS,9101,3107145.0,,,,Watches,False,False,False,False
+2025,HKG,MAC,9101,145182714.861,,,,Watches,False,False,False,False
+2020,BRA,GBR,9018,10494003.0,298189.924,,,Medical instruments,False,True,False,False
+2020,IND,IRN,9018,4019.141,0.0,,,Medical instruments,False,False,False,False
+2021,KOR,PAN,9018,100.0,2.0,,,Medical instruments,False,False,False,False
+2021,MAR,THA,9018,3654112.662,176354.81,,,Medical instruments,False,False,False,False
+2021,SRB,CHE,9018,3405115.0,22328.833,,,Medical instruments,False,True,False,False
+2021,IND,PAK,9018,2683.548,0.0,,,Medical instruments,False,False,False,False
+2021,SGP,RUS,9018,257223.136,1609.733,,,Medical instruments,False,False,False,False
+2021,USA,MDV,9018,11641.0,0.0,,,Medical instruments,False,False,False,False
+2022,IND,IRN,9018,1511.49,4.204,,,Medical instruments,False,False,False,False
+2022,SGP,MNG,9018,24838.491,70.931,,,Medical instruments,False,False,False,False
+2022,ZAF,IRQ,9018,7452.745,,,,Medical instruments,False,False,False,False
+2022,THA,LBN,9018,22734.347,4954.0,,,Medical instruments,False,False,False,False
+2022,EGY,NOR,9018,605830.25,1722.425,,,Medical instruments,False,True,False,False
+2022,USA,SVN,9018,31919365.0,154352.834,,,Medical instruments,False,True,False,False
+2023,BRA,AUT,9018,7207623.0,135210.631,,,Medical instruments,False,True,False,False
+2023,BRA,BGD,9018,764508.0,157833.0,,,Medical instruments,False,False,False,False
+2023,BRA,MEX,9018,93795750.0,983486.554,,,Medical instruments,False,False,False,False
+2023,COL,MYS,9018,13886894.04,565362.43,,,Medical instruments,False,False,False,False
+2023,ISR,THA,9018,9384000.0,41371.913,,,Medical instruments,False,False,False,False
+2024,DZA,AUT,9018,1938432.0,6437.976,,,Medical instruments,False,True,False,False
+2024,CHL,CHL,9018,36026.98,241.212,,,Medical instruments,False,False,False,False
+2024,COL,PRT,9018,190265.67,15791.4,,,Medical instruments,False,True,False,False
+2024,HKG,POL,9018,4637473.507,25542.016,,,Medical instruments,False,True,False,False
+2024,ISR,IND,9018,3543000.0,18963.123,,,Medical instruments,False,False,False,False
+2024,ISR,ARE,9018,299000.0,1494.564,,,Medical instruments,False,False,False,False
+2024,IND,ISR,9018,38375665.049,,,,Medical instruments,False,False,False,False
+2024,ZAF,FIN,9018,5392553.525,0.0,,,Medical instruments,False,True,False,False
+2024,UKR,SWE,9018,783820.05,2416.09,,,Medical instruments,False,True,False,False
+2025,ISR,ISL,9018,57000.0,155.332,,,Medical instruments,False,False,False,False
+2025,TUR,FIN,9018,2463519.0,14844.0,,,Medical instruments,False,True,False,False
+2025,EGY,W00,9018,334438784.5,,,,Medical instruments,True,False,False,False
+2020,SGP,LKA,8486,11834.229,28.702,,,Chip-making equipment,False,False,False,False
+2021,MYS,NOR,8486,11806.055,29.011,,,Chip-making equipment,False,True,False,False
+2022,IND,CZE,8486,442040.039,1241.556,,,Chip-making equipment,False,True,False,False
+2022,ZAF,ZAF,8486,409.15,5.613,,,Chip-making equipment,False,False,False,False
+2022,USA,THA,8486,9674324.0,31373.841,,,Chip-making equipment,False,False,False,False
+2023,ISR,AUT,8486,1153000.0,2839.738,,,Chip-making equipment,False,True,False,False
+2023,ISR,BGR,8486,989000.0,3682.225,,,Chip-making equipment,False,True,False,False
+2023,KOR,CRI,8486,10297.0,7.065,,,Chip-making equipment,False,False,False,False
+2023,KOR,HKG,8486,4305494.0,12868.537,,,Chip-making equipment,False,False,False,False
+2023,SGP,HKG,8486,4872309.32,18641.089,,,Chip-making equipment,False,False,False,False
+2024,MYS,IND,8486,1839470.427,4303.432,,,Chip-making equipment,False,False,False,False
+2024,SGP,AUS,8486,247448.549,3002.043,,,Chip-making equipment,False,False,False,False
+2025,COL,CHN,8486,222405.6,11819.62,,,Chip-making equipment,False,False,False,False
+2025,MYS,KHM,8486,32.259,0.073,,,Chip-making equipment,False,False,False,False
+2025,MYS,SWE,8486,52932.082,119.021,,,Chip-making equipment,False,True,False,False
+2020,CHN,W00,8466,1501208729.0,51332168.001,,,Machine tools,True,False,False,False
+2020,JPN,S19,8466,82003380.826,10861064.0,,,Machine tools,False,False,True,False
+2020,SRB,KWT,8466,60.0,3.869,,,Machine tools,False,False,False,False
+2020,SRB,USA,8456,244858.0,2611.0,,,Machine tools,False,False,False,False
+2020,IND,SYC,8466,3171.543,48.335,,,Machine tools,False,False,False,False
+2021,COL,LUX,8466,5588.39,9.08,,,Machine tools,False,True,False,False
+2021,JPN,ESP,8466,656073.779,15235.0,,,Machine tools,False,True,False,False
+2021,ZAF,BRA,8466,32806.385,1027.0,,,Machine tools,False,False,False,False
+2021,ZAF,IRN,8466,37308.749,96.21,,,Machine tools,False,False,False,False
+2022,CAN,CYP,8466,145.211,,,,Machine tools,False,True,False,False
+2022,HKG,KOR,8466,2770950.592,11034.0,,,Machine tools,False,False,False,False
+2022,MAR,BRA,8466,27378.437,331.12,,,Machine tools,False,False,False,False
+2022,MAR,SWE,8466,57082.707,219.22,,,Machine tools,False,True,False,False
+2022,VNM,AUT,8466,174997.078,,,,Machine tools,False,True,False,False
+2023,CAN,SVN,8456,152399.202,,,,Machine tools,False,True,False,False
+2023,UKR,BRA,8466,57306.76,974.031,,,Machine tools,False,False,False,False
+2023,EGY,DEU,8456,2527807.888,62390.767,,,Machine tools,False,True,False,False
+2023,USA,MEX,8456,32359603.0,927307.09,,,Machine tools,False,False,False,False
+2024,JPN,DNK,8466,490921.665,1960.024,,,Machine tools,False,True,False,False
+2024,MYS,HKG,8466,1718403.517,224251.004,,,Machine tools,False,False,False,False
+2024,TUR,USA,8456,4662278.0,56885.0,,,Machine tools,False,False,False,False
+2025,KAZ,MYS,8466,2320.67,22.56,,,Machine tools,False,False,False,False
+2025,SRB,NOR,8466,93800.0,412.434,,,Machine tools,False,True,False,False
+2025,TUR,CHE,8456,7015147.0,227585.0,,,Machine tools,False,True,False,False
+2020,CHN,KOR,8703,10167738.0,770892.0,,,Cars,False,False,False,False
+2020,JPN,ESP,8703,378685398.314,33013362.732,,,Cars,False,True,False,False
+2020,RUS,HUN,8703,137754701.8,12197887.0,,,Cars,False,True,False,False
+2020,SGP,PRT,8703,6997922.831,0.0,,,Cars,False,True,False,False
+2021,ISR,BRA,8703,9000.0,1.0,,,Cars,False,False,False,False
+2021,IND,SGP,8703,23553602.869,1416779.441,,,Cars,False,False,False,False
+2021,USA,ECU,8703,94763.0,3932.209,,,Cars,False,False,False,False
+2022,AUS,BRA,8703,402641.64,26879.923,,,Cars,False,False,False,False
+2022,THA,IND,8703,16068409.935,1356941.0,,,Cars,False,False,False,False
+2022,THA,SVN,8703,26498.104,1570.0,,,Cars,False,True,False,False
+2023,CHN,ARE,8703,21658.0,1205.0,,,Cars,False,False,False,False
+2023,ARE,KWT,8703,70215.383,3500.0,,,Cars,False,False,False,False
+2024,ISR,ITA,8703,28226000.0,1598160.273,,,Cars,False,True,False,False
+2025,ZAF,SWZ,8703,25574.651,0.0,,,Cars,False,False,False,False
+2020,AUS,MKD,2208,65667.437,7715.118,,,Wine and spirits,False,False,False,False
+2020,CAN,JAM,2208,5118151.788,727318.674,,,Wine and spirits,False,False,False,False
+2020,CAN,NIC,2208,2553595.161,357956.323,,,Wine and spirits,False,False,False,False
+2020,KOR,JPN,2204,121510.0,16798.187,,,Wine and spirits,False,False,False,False
+2020,MYS,POL,2208,116414.673,11588.7,,,Wine and spirits,False,True,False,False
+2020,RUS,MKD,2204,3205801.6,2526682.78,,,Wine and spirits,False,False,False,False
+2021,JPN,BGR,2208,5029.41,294.0,,,Wine and spirits,False,True,False,False
+2021,JPN,CZE,2204,396731.159,26471.0,,,Wine and spirits,False,True,False,False
+2021,MAR,SWE,2208,2466606.247,319262.08,,,Wine and spirits,False,True,False,False
+2021,ZAF,CHE,2208,526.772,106.68,,,Wine and spirits,False,True,False,False
+2021,UKR,NZL,2208,120584.95,63153.1,,,Wine and spirits,False,False,False,False
+2022,AUS,CRI,2208,81502.64,13486.632,,,Wine and spirits,False,False,False,False
+2022,AUS,JPN,2204,165711.576,20003.965,,,Wine and spirits,False,False,False,False
+2022,AUS,S19,2208,398936.123,49816.729,,,Wine and spirits,False,False,True,False
+2022,BRA,BRA,2208,634521.0,38718.0,,,Wine and spirits,False,False,False,False
+2022,CHN,SWE,2208,9281351.0,1936680.0,,,Wine and spirits,False,True,False,False
+2022,KOR,POL,2208,103294.0,21610.128,,,Wine and spirits,False,True,False,False
+2022,ARE,PER,2204,6409.04,310.0,,,Wine and spirits,False,False,False,False
+2022,EGY,AUS,2208,520.348,91.19,,,Wine and spirits,False,False,False,False
+2023,BRA,GRD,2204,42.0,2.0,,,Wine and spirits,False,False,False,False
+2023,SRB,JPN,2208,188095.0,4421.0,,,Wine and spirits,False,False,False,False
+2023,SGP,BRB,2204,102.753,9.0,,,Wine and spirits,False,False,False,False
+2024,CAN,IRL,2204,63.015,13.0,,,Wine and spirits,False,True,False,False
+2024,JPN,LKA,2208,10801.611,1224.0,,,Wine and spirits,False,False,False,False
+2024,SRB,FIN,2208,157263.0,22287.0,,,Wine and spirits,False,True,False,False
+2025,CHN,CHN,2204,188162.0,5308.0,,,Wine and spirits,False,False,False,False
+2025,JPN,SRB,2208,22190.979,5000.0,,,Wine and spirits,False,False,False,False
+2025,KOR,USA,2204,62527878.0,4272256.783,,,Wine and spirits,False,False,False,False
+2025,MYS,W00,2204,88423156.557,29845718.687,,,Wine and spirits,True,False,False,False
+2025,MYS,CZE,2204,939.763,27.0,,,Wine and spirits,False,True,False,False
+2025,THA,GRC,2204,10935.849,3511.0,,,Wine and spirits,False,True,False,False

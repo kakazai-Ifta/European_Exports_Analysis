@@ -1,0 +1,464 @@
+DAX CODE for the Q2 part. Add each one with: Modeling > New measure / New column / New table, then paste.
+If a name already exists in the original file, skip it.
+
+
+======================================================================
+NEW COLUMN in table Dim_Importer  (Modeling > New column)
+======================================================================
+Story Group =
+SWITCH (
+    TRUE (),
+    Dim_Importer[partnerDesc] = "USA", "USA",
+    Dim_Importer[partnerDesc] = "China", "China",
+    "Other buyers"
+)
+
+
+======================================================================
+NEW TABLES (Modeling > New table)
+======================================================================
+
+Buyer_Geographic_Distribution =
+DATATABLE (
+    "Buyer Group", STRING,
+    "Export Share", DOUBLE,
+    {
+        { "European Buyers", 12.08 },
+        { "Non-European Buyers", 6.49 }
+    }
+)
+
+Growth_Region =
+DATATABLE(
+    "Buyer Region", STRING,
+    {
+        {"European Buyers"},
+        {"Non-European Buyers"}
+    }
+)
+
+
+======================================================================
+MEASURES for table FactsTable  (select the table, then Modeling > New measure)
+======================================================================
+
+Total_Exports =
+SUM(FactsTable[primaryValue])
+
+Exports_to_NonEU_Countries =
+CALCULATE([Total_Exports],
+Dim_Importer[is_Europe] = "Non-Europe",
+Dim_Importer[partnerDesc] <> "World"
+)
+
+Each_NonEU_Importer_Share % =
+DIVIDE (
+ [Total_Exports],
+ [Exports_to_NonEU_Countries],
+ 0
+)
+
+NonEU_Importer HHI =
+SUMX (
+FILTER (
+ALL ( Dim_Importer[partnerDesc] ),
+Dim_Importer[partnerDesc] <> "World"
+),
+VAR CurrentShare =
+CALCULATE (
+[Each_NonEU_Importer_Share %],
+Dim_Importer[is_Europe] = "Non-Europe"
+)
+RETURN
+POWER ( CurrentShare, 2 )
+)
+
+Total_Exports_Excluding_World =
+CALCULATE (
+[Total_Exports],
+REMOVEFILTERS ( Dim_Importer ),
+Dim_Importer[partnerDesc] <> "World"
+)
+
+All_Importer_Share % =
+DIVIDE (
+[Total_Exports],
+[Total_Exports_Excluding_World],
+0
+)
+
+All_Importer_HHI =
+SUMX (
+FILTER (
+ALL ( Dim_Importer[partnerDesc] ),
+Dim_Importer[partnerDesc] <> "World"
+),
+VAR CurrentShare =
+CALCULATE ( [All_Importer_Share %] )
+RETURN
+POWER ( CurrentShare, 2 )
+)
+
+Non-EU_Importer_HHI (Points) =
+[NonEU_Importer HHI] * 10000
+
+All_Importer_HHI_(Points) =
+[All_Importer_HHI] * 10000
+
+Total_NonEU_Importer Share Check =
+SUMX (
+FILTER (
+ALL ( Dim_Importer[partnerDesc] ),
+Dim_Importer[partnerDesc] <> "World"
+),
+CALCULATE (
+[Each_NonEU_Importer_Share %],
+Dim_Importer[is_Europe] = "Non-Europe"
+)
+)
+
+All_importer_share_Check =
+SUMX (
+FILTER (
+ALL ( Dim_Importer[partnerDesc] ),
+Dim_Importer[partnerDesc] <> "World"
+),
+CALCULATE ( [All_Importer_Share %] )
+)
+
+NonEU_Importer_Contribution_Percentage =
+DIVIDE(
+    [Total_Exports],
+    [Total_Exports_Excluding_World],
+    0
+)
+
+Top_3_Non-EU_Export_Value =
+VAR NonEuropeanImporter =
+CALCULATETABLE (
+VALUES ( Dim_Importer[partnerDesc] ),
+REMOVEFILTERS ( Dim_Importer ),
+Dim_Importer[is_Europe] = "Non-Europe",
+Dim_Importer[partnerDesc] <> "World"
+)
+VAR Top3Importers =
+TOPN (
+3,
+NonEuropeanImporter,
+CALCULATE ( [Total_Exports] ),
+DESC
+)
+RETURN
+SUMX (
+Top3Importers,
+CALCULATE ( [Total_Exports] )
+)
+
+Top3_NonEU_Exports_Share % =
+DIVIDE (
+[Top_3_Non-EU_Export_Value],
+[Exports_to_NonEU_Countries],
+0
+)
+
+Top3_NonEU_Importers_Contribution % =
+DIVIDE (
+[Top_3_Non-EU_Export_Value],
+[Total_Exports_Excluding_World],
+0
+)
+
+Importer Rank Within Region =
+VAR CurrentRegion =
+    SELECTEDVALUE ( Dim_Importer[is_Europe] )
+RETURN
+    RANKX (
+        FILTER (
+            ALL ( Dim_Importer ),
+            Dim_Importer[is_Europe] = CurrentRegion
+                && Dim_Importer[partnerDesc] <> "World"
+        ),
+        CALCULATE ( [Total_Exports] ),
+        ,
+        DESC,
+        DENSE
+    )
+
+Buyer_Concentration_Findings =
+"
+# Key Findings 
+
+# Who Buys Europe's Exports?
+
+### 1. The USA is the largest non-European buyer
+**35.78%** of non-European exports go to the USA, worth approximately **1.40T**.
+
+---
+
+### 2. Top five buyers dominate non-European exports
+The USA, China, Japan, Republic of Korea and Türkiye together account for **60.58%** of non-European exports.
+
+---
+
+### 3. Top three non-European buyers
+The USA, China and Japan together account for approximately **2.08T** in exports.
+
+---
+
+### 4. Non-European buyers show higher concentration
+The Non-European HHI is **1,540 points**, compared with approximately **560 points** for all buyers.
+
+---
+
+### 5. Leading European destinations
+Germany, France and the United Kingdom are the three largest European destinations, with exports of approximately **0.84T, 0.51T and 0.44T**, respectively.
+
+---
+
+### Overall finding
+Europe's export destinations are more concentrated outside Europe than across all destinations. The USA is particularly important among non-European buyers.
+"
+
+EU_Importers_HHI =
+SUMX (
+    FILTER (
+        ALL ( Dim_Importer[partnerDesc] ),
+        CALCULATE (
+            SELECTEDVALUE ( Dim_Importer[is_Europe] )
+        ) = "Europe"
+            && Dim_Importer[partnerDesc] <> "World"
+    ),
+    VAR CurrentShare =
+        CALCULATE (
+            DIVIDE (
+                [Total_Exports],
+                CALCULATE (
+                    [Total_Exports],
+                    REMOVEFILTERS ( Dim_Importer ),
+                    Dim_Importer[is_Europe] = "Europe",
+                    Dim_Importer[partnerDesc] <> "World"
+                ),
+                0
+            )
+        )
+    RETURN
+        POWER ( CurrentShare, 2 )
+)
+
+Effective_EU_Buyers =
+DIVIDE (
+    1,
+    [EU_Importers_HHI],
+    0
+)
+
+Effective_Non-EU_Buyers =
+DIVIDE (
+    1,
+    [NonEU_Importer HHI],
+    0
+)
+
+European_Buyers_Share_Over_Time =
+VAR EuropeanExports =
+    CALCULATE (
+        [Total_Exports],
+        Dim_Importer[is_Europe] = "Europe",
+        Dim_Importer[partnerDesc] <> "World"
+    )
+VAR AllExports =
+    CALCULATE (
+        [Total_Exports],
+        REMOVEFILTERS ( Dim_Importer ),
+        Dim_Importer[partnerDesc] <> "World"
+    )
+RETURN
+    DIVIDE ( EuropeanExports, AllExports, 0 )
+
+NonEuropean_Buyers_Share_Over_Time =
+VAR NonEuropeanExports =
+    CALCULATE (
+        [Total_Exports],
+        Dim_Importer[is_Europe] = "Non-Europe",
+        Dim_Importer[partnerDesc] <> "World"
+    )
+VAR AllExports =
+    CALCULATE (
+        [Total_Exports],
+        REMOVEFILTERS ( Dim_Importer ),
+        Dim_Importer[partnerDesc] <> "World"
+    )
+RETURN
+    DIVIDE ( NonEuropeanExports, AllExports, 0 )
+
+European_Highlight_Max =
+VAR MaxValue =
+    MAXX (
+        ALLSELECTED ( Dim_Date[period] ),
+        CALCULATE ( [European_Buyers_Share_Over_Time] )
+    )
+RETURN
+    IF (
+        [European_Buyers_Share_Over_Time] = MaxValue,
+        MaxValue,
+        BLANK()
+    )
+
+European_Highlight_Min =
+VAR MinValue =
+    MINX (
+        ALLSELECTED ( Dim_Date[period] ),
+        CALCULATE ( [European_Buyers_Share_Over_Time] )
+    )
+RETURN
+    IF (
+        [European_Buyers_Share_Over_Time] = MinValue,
+        MinValue,
+        BLANK()
+    )
+
+NonEuropean_Highlight_Max =
+VAR MaxValue =
+    MAXX (
+        ALLSELECTED ( Dim_Date[period] ),
+        CALCULATE ( [NonEuropean_Buyers_Share_Over_Time] )
+    )
+RETURN
+    IF (
+        [NonEuropean_Buyers_Share_Over_Time] = MaxValue,
+        MaxValue,
+        BLANK()
+    )
+
+NonEuropean_Highlight_Min =
+VAR MinValue =
+    MINX (
+        ALLSELECTED ( Dim_Date[period] ),
+        CALCULATE ( [NonEuropean_Buyers_Share_Over_Time] )
+    )
+RETURN
+    IF (
+        [NonEuropean_Buyers_Share_Over_Time] = MinValue,
+        MinValue,
+        BLANK()
+    )
+
+European_Exports =
+CALCULATE(
+    [Total_Exports],
+    Dim_Importer[is_Europe] = "Europe",
+    Dim_Importer[partnerDesc] <> "World"
+)
+
+NonEuropean_Exports =
+CALCULATE(
+    [Total_Exports],
+    Dim_Importer[is_Europe] = "Non-Europe",
+    Dim_Importer[partnerDesc] <> "World"
+)
+
+Export_Share =
+DIVIDE(
+    [Total_Exports],
+    CALCULATE(
+        [Total_Exports],
+        REMOVEFILTERS(Dim_Importer),
+        Dim_Importer[partnerDesc] <> "World"
+    )
+)
+
+Each_European_Importers_Share % =
+DIVIDE (
+ [Total_Exports],
+ [European_Exports],
+ 0
+)
+
+European_Exports_2020 =
+CALCULATE(
+    [European_Exports],
+    REMOVEFILTERS(Dim_Date),
+    Dim_Date[period] = 2020
+)
+
+NonEuropean_Exports_2020 =
+CALCULATE(
+    [NonEuropean_Exports],
+    REMOVEFILTERS(Dim_Date),
+    Dim_Date[period] = 2020
+)
+
+European_Exports_2025 =
+CALCULATE(
+    [European_Exports],
+    REMOVEFILTERS(Dim_Date),
+    Dim_Date[period] = 2025
+)
+
+NonEuropean_Exports_2025 =
+CALCULATE(
+    [NonEuropean_Exports],
+    REMOVEFILTERS(Dim_Date),
+    Dim_Date[period] = 2025
+)
+
+European_Export_Growth_2020_2025 =
+[European_Exports_2025] - [European_Exports_2020]
+
+NonEuropean_Export_Growth_2020_2025 =
+[NonEuropean_Exports_2025] - [NonEuropean_Exports_2020]
+
+European_Growth_Contribution =
+DIVIDE(
+    [European_Export_Growth_2020_2025],
+    [European_Export_Growth_2020_2025]
+        + [NonEuropean_Export_Growth_2020_2025],
+    0
+)
+
+NonEuropean_Growth_Contribution =
+DIVIDE(
+    [NonEuropean_Export_Growth_2020_2025],
+    [European_Export_Growth_2020_2025]
+        + [NonEuropean_Export_Growth_2020_2025],
+    0
+)
+
+Growth_Contribution_By_Region =
+SWITCH(
+    SELECTEDVALUE(Growth_Region[Buyer Region]),
+    "European Buyers", [European_Growth_Contribution],
+    "Non-European Buyers", [NonEuropean_Growth_Contribution],
+    BLANK()
+)
+
+
+======================================================================
+MEASURES for table Fact_Imports  (select the table, then Modeling > New measure)
+======================================================================
+
+Imports From World =
+CALCULATE ( SUM ( Fact_Imports[ImportValueUSD] ), Fact_Imports[IsWorld] = TRUE () )
+
+Imports From Europe =
+CALCULATE ( SUM ( Fact_Imports[ImportValueUSD] ), Fact_Imports[SupplierIsEurope30] = TRUE () )
+
+European Dependency Ratio =
+DIVIDE ( [Imports From Europe], [Imports From World] )
+
+Dependency Ratio (Panel) =
+VAR PanelBuyers =
+    FILTER (
+        VALUES ( Fact_Imports[BuyerISO] ),
+        CALCULATE (
+            DISTINCTCOUNT ( Fact_Imports[Year] ),
+            REMOVEFILTERS ( Fact_Imports[Year] ),
+            Fact_Imports[IsWorld] = TRUE ()
+        ) = 6
+    )
+RETURN
+    CALCULATE ( [European Dependency Ratio], PanelBuyers )
+
+Change 2020 to 2025 (pp) =
+( CALCULATE ( [Dependency Ratio (Panel)], Fact_Imports[Year] = 2025 )
+- CALCULATE ( [Dependency Ratio (Panel)], Fact_Imports[Year] = 2020 ) ) * 100

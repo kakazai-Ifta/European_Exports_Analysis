@@ -1,0 +1,12 @@
+createOrReplace
+
+	ref table Buyer_Geographic_Distribution
+
+		measure 'Q3 Total Alternative Exports' = ```
+				CALCULATE(
+				    [Q3 Alternative Market Exports],
+				    REMOVEFILTERS( Dim_Importer )
+				)
+				```
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: Q3
