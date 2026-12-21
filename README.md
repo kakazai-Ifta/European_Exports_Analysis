@@ -13,6 +13,8 @@ The analysis moves in three steps: **competitive edge** (revealed comparative ad
 
 > **Live interactive dashboard:** [Open the dashboard](https://kakazai-ifta.github.io/European_Exports_Analysis/)
 >
+> **Economic briefing report (PDF):** [Read the report](report/Europes_Edge_Economic_Report.pdf)
+>
 > **Course:** Story Telling & Data Analysis, Aix-Marseille University
 >
 > **Authors:** Ifta Kakazai, Simrat Khalsa, Dario Marcolin
@@ -102,7 +104,7 @@ European_Exports_Analysis/
 ├── index_powerbi.html              Power BI-style dashboard (same pages and charts as the .pbix)
 ├── index_old_ui.html               Earlier version of the dashboard
 ├── screenshots/                    Screenshots of every report page
-├── report/                         Power BI report (.pbix)
+├── report/                         Power BI report (.pbix) and economic briefing report (PDF)
 ├── data/                           Data notes and small samples (full data not included)
 ├── powerquery/                     Power Query (M) used to load and shape the data
 └── dax/                            DAX measures and model fixes (TMDL scripts)
